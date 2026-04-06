@@ -1,10 +1,15 @@
+
+
 const mongoose = require('mongoose');
 
 const recordSchema = new mongoose.Schema({
   amount: Number,
   type: String,
   category: String,
-  date: { type: Date, default: Date.now },
+  date: {
+    type: Date,
+    default: Date.now
+  },
   notes: String
 });
 

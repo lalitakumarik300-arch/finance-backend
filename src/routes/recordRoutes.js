@@ -1,7 +1,12 @@
+
+
 const router = require('express').Router();
 const ctrl = require('../controllers/recordController');
+const auth = require('../middleware/auth');
 
-router.post('/', ctrl.create);
-router.get('/', ctrl.getAll);
+// ROLE BASED ACCESS
+router.post('/', auth(['admin']), ctrl.create);
+router.get('/', auth(['admin','user']), ctrl.getAll);
+router.get('/summary', auth(['admin']), ctrl.getSummary);
 
 module.exports = router;

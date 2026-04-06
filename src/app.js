@@ -1,5 +1,3 @@
-
-
 const express = require('express');
 const mongoose = require('mongoose');
 require('dotenv').config();
@@ -7,14 +5,31 @@ require('dotenv').config();
 const app = express();
 app.use(express.json());
 
-mongoose.connect(process.env.MONGO_URI)
-.then(()=> console.log("DB Connected"))
-.catch(err=> console.log(err));
+async function startServer() {
+  try {
+    await mongoose.connect(process.env.MONGO_URI);
 
-app.use('/api/records', require('./routes/recordRoutes'));
+    console.log("DB Connected");
 
-app.get('/', (req,res)=>{
-  res.send("API Running");
-});
+    mongoose.connection.on('connected', () => {
+      console.log('Mongoose connected');
+    });
 
-app.listen(3000, ()=> console.log("Server running"));
+    app.use('/api/records', require('./routes/recordRoutes'));
+
+    app.get('/', (req,res)=>{
+      res.send("API Running");
+    });
+
+    app.listen(3000, () => {
+      console.log("Server running");
+    });
+
+  } catch (error) {
+    console.log("DB Error:", error);
+  }
+}
+
+startServer();
+
+
